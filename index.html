@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores para Sam</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fffbea;
+      overflow: hidden;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .flower {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: yellow;
+      border-radius: 50%;
+      box-shadow: 
+        -15px 0 yellow, 
+        15px 0 yellow, 
+        0 -15px yellow, 
+        0 15px yellow;
+      opacity: 0;
+      animation: appear 1s forwards;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: scale(0.3); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .message {
+      position: absolute;
+      text-align: center;
+      font-size: 2em;
+      color: #ff4081;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      z-index: 10;
+      animation: showMessage 3s forwards;
+      animation-delay: 8s; /* aparece después de llenar la pantalla */
+    }
+
+    @keyframes showMessage {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="message">💛 Te quiero Sam, feliz día 💛<br>Gracias por estar a mi lado 🌼</div>
+
+  <script>
+    const body = document.body;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function createFlower(i) {
+      const flower = document.createElement("div");
+      flower.classList.add("flower");
+      flower.style.left = Math.random() * width + "px";
+      flower.style.top = Math.random() * height + "px";
+      flower.style.animationDelay = (i * 0.2) + "s";
+      body.appendChild(flower);
+    }
+
+    for (let i = 0; i < 80; i++) { // número de flores
+      createFlower(i);
+    }
+  </script>
+</body>
+</html>
